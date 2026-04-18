@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Edit</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<nav class="navbar">
+  <h2>🧠 MyBlog</h2>
+</nav>
+
+<div class="container">
+
+  <div class="card">
+    <h2>Edit Post</h2>
+
+    <form action="/update/<%= post.id %>" method="POST">
+      <input type="text" name="title" value="<%= post.title %>" required>
+      <textarea name="content" required><%= post.content %></textarea>
+      <button class="btn-primary">Update</button>
+    </form>
+  </div>
+
+  <a href="/">⬅ Back</a>
+
+</div>
+
+</body>
+</html>

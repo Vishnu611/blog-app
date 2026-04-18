@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>MyBlog</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar">
+  <h2>🧠 MyBlog</h2>
+  <div class="nav-links">
+    <a href="/">Home</a>
+    <a href="/about">About</a>
+    <a href="/contact">Contact</a>
+  </div>
+</nav>
+
+<div class="container">
+
+  <!-- Create Post -->
+  <div class="card">
+    <h2>Create a New Post</h2>
+
+    <form action="/create" method="POST">
+      <input type="text" name="title" placeholder="Enter title..." required>
+      <textarea name="content" placeholder="Write content..." required></textarea>
+      <button class="btn-primary">Publish</button>
+    </form>
+  </div>
+
+  <h2>All Posts</h2>
+
+  <% if(posts.length === 0) { %>
+    <p class="empty">No posts yet ✍️</p>
+  <% } %>
+
+  <% posts.forEach(post => { %>
+    <div class="post">
+      <h3><%= post.title %></h3>
+      <p><%= post.content.substring(0, 120) %>...</p>
+
+      <div class="actions">
+        <a href="/edit/<%= post.id %>" class="btn-edit">Edit</a>
+
+        <form action="/delete/<%= post.id %>" method="POST" onsubmit="return confirm('Delete post?')">
+          <button class="btn-delete">Delete</button>
+        </form>
+      </div>
+    </div>
+  <% }) %>
+
+</div>
+
+</body>
+</html>
